@@ -9,6 +9,7 @@ test('calculadora', () => {
     const casos = {
         '2+3=': '5', '0,1+0,2=': '0,3', '2+3×4=': '20', '9÷0=': 'Erro', '7+×2=': '14',
         '200+10%=': '220', '50×10%=': '5', '5±+2=': '-3', '1,,5': '1,5', '12⌫': '1', '9÷0=7': '7', '00,5': '0,5',
+        '10%5': '5', '5=3': '3', '1,0±5': '-1,05', '1234567890123+1=': '1234567890124', '200+10%+': '220',
     };
     for (const [teclas, esperado] of Object.entries(casos)) assert.equal(digitar(teclas).visor, esperado, teclas);
     assert.equal(digitar('8+C').expressao, '');

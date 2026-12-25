@@ -11,7 +11,7 @@ const atual = location.pathname.split('/').pop() || 'index.html';
 document.querySelector('header').innerHTML = `
     <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
         <div class="container">
-            <a class="navbar-brand" href="index.html"><img src="favicon.svg" alt="" width="28" height="28"></a>
+            <a class="navbar-brand" href="index.html"><img src="favicon.svg" alt="Início" width="28" height="28"></a>
             <button class="navbar-toggler ms-auto me-2" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
                 aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><span class="navbar-toggler-icon"></span></button>
             <button type="button" id="tema" class="btn btn-outline-secondary order-lg-last" aria-label="Alternar tema claro e escuro">◐</button>

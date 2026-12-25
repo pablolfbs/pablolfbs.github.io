@@ -15,6 +15,9 @@ document.querySelector('#teclado').addEventListener('click', e => {
     if (botao) apertar(botao.dataset.tecla);
 });
 
+// o clique não deve tirar o foco do lugar: senão o Enter repetiria a última tecla clicada
+document.querySelector('#teclado').addEventListener('mousedown', e => e.preventDefault());
+
 const ATALHOS = { '.': ',', '-': '−', '*': '×', 'x': '×', '/': '÷', Enter: '=', Backspace: '⌫', Escape: 'C', Delete: 'C' };
 document.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;

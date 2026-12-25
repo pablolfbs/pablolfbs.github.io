@@ -3,8 +3,8 @@
 export const formatarMoeda = (valor, moeda = 'BRL') =>
     new Intl.NumberFormat('pt-BR', { style: 'currency', currency: moeda }).format(valor);
 
-export const formatarDecimal = valor =>
-    valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+export const formatarDecimal = (valor, casasPequenas = 2) =>
+    valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: valor !== 0 && Math.abs(valor) < 1 ? casasPequenas : 2 });
 
 // Máscara de digitação: os dígitos entram pela direita, como centavos.
 export const lerMascara = texto => Number(texto.replace(/\D/g, '')) / 100;
@@ -34,8 +34,8 @@ const OPERACOES = {
 };
 
 const numero = texto => Number(texto.replace(',', '.'));
-// 12 dígitos significativos escondem o erro binário (0,1 + 0,2)
-const texto = n => Number.isFinite(n) ? String(Number(n.toPrecision(12))).replace('.', ',') : 'Erro';
+// 15 dígitos significativos escondem o erro binário (0,1 + 0,2)
+const texto = n => Number.isFinite(n) ? String(Number(n.toPrecision(15))).replace('.', ',') : 'Erro';
 
 export function teclar(estado, tecla) {
     if (tecla === 'C' || (estado.visor === 'Erro' && !/^[0-9,]$/.test(tecla))) return estadoInicial;
@@ -44,10 +44,10 @@ export function teclar(estado, tecla) {
 
     if (/^[0-9]$/.test(tecla)) {
         if (!novo && visor.replace(/\D/g, '').length >= 15) return estado;
-        return { ...estado, visor: novo || visor === '0' ? tecla : visor + tecla, novo: false };
+        return { ...estado, visor: novo || estado.percentual || visor === '0' ? tecla : visor + tecla, novo: false, percentual: false };
     }
     if (tecla === ',') {
-        if (novo) return { ...estado, visor: '0,', novo: false };
+        if (novo || estado.percentual) return { ...estado, visor: '0,', novo: false, percentual: false };
         return visor.includes(',') ? estado : { ...estado, visor: visor + ',' };
     }
     if (tecla === '⌫') {
@@ -55,11 +55,15 @@ export function teclar(estado, tecla) {
         const resto = visor.slice(0, -1);
         return { ...estado, visor: resto === '' || resto === '-' ? '0' : resto };
     }
-    if (tecla === '±') return { ...estado, visor: texto(-numero(visor)) };
+    // troca só o sinal do texto, para não perder a vírgula nem os zeros já digitados
+    if (tecla === '±') {
+        const trocado = visor.startsWith('-') ? visor.slice(1) : numero(visor) === 0 ? visor : `-${visor}`;
+        return { ...estado, visor: trocado };
+    }
     if (tecla === '%') {
         // 200 + 10% soma 10% de 200; em × e ÷, 10% vale 0,1
         const base = operador === '+' || operador === '−' ? numero(anterior) : 1;
-        return { ...estado, visor: texto(base * numero(visor) / 100), novo: false };
+        return { ...estado, visor: texto((base * numero(visor)) / 100), novo: false, percentual: true };
     }
     if (tecla in OPERACOES) {
         // dois operadores seguidos: vale o último
@@ -73,5 +77,11 @@ export function teclar(estado, tecla) {
         const resultado = texto(OPERACOES[operador](numero(anterior), numero(visor)));
         return { ...estadoInicial, visor: resultado, expressao: `${anterior} ${operador} ${visor} =` };
     }
+    // "=" sem operação encerra o número: o próximo dígito começa outro
+    if (tecla === '=') return { ...estado, novo: true };
     return estado;
 }
+
+/** "2026-12-24 09:30:00" (hora de Brasília, como a API manda) → "24/12/2026 09:30" */
+export const dataDaCotacao = data =>
+    data.replace(/^(\d+)-(\d+)-(\d+) (\d+:\d+).*$/, '$3/$2/$1 $4');

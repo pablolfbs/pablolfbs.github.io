@@ -1,5 +1,5 @@
 import { buscarCotacoes } from './api.js';
-import { converter, formatarDecimal, lerMascara } from './logica.js';
+import { converter, dataDaCotacao, formatarDecimal, lerMascara } from './logica.js';
 
 const el = id => document.querySelector(`#${id}`);
 let emReais = null;
@@ -9,7 +9,7 @@ function recalcular() {
     if (!emReais) return;
     const destino = origem === 'de' ? 'para' : 'de';
     const valor = converter(lerMascara(el(`valor-${origem}`).value), el(`moeda-${origem}`).value, el(`moeda-${destino}`).value, emReais);
-    el(`valor-${destino}`).value = formatarDecimal(valor);
+    el(`valor-${destino}`).value = formatarDecimal(valor, 6);
 }
 
 for (const lado of ['de', 'para']) {
@@ -32,7 +32,7 @@ async function carregar() {
         const dados = await buscarCotacoes(moedas.map(m => `${m}-BRL`));
         emReais = { BRL: 1, ...Object.fromEntries(moedas.map(m => [m, Number(dados[`${m}BRL`].bid)])) };
         recalcular();
-        el('status').textContent = `Cotações de ${new Date().toLocaleString('pt-BR')}`;
+        el('status').textContent = `Cotação do dólar de ${dataDaCotacao(dados.USDBRL.create_date)}`;
     } catch (falha) {
         console.error(falha);
         el('status').textContent = 'Não foi possível carregar as cotações. Recarregue a página para tentar de novo.';

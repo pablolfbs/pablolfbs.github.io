@@ -1,5 +1,5 @@
 import { buscarCotacoes } from './api.js';
-import { formatarMoeda } from './logica.js';
+import { dataDaCotacao, formatarMoeda } from './logica.js';
 
 const MOEDAS = [
     ['USD', 'BRL', 'Dólar'],
@@ -38,7 +38,7 @@ async function atualizar() {
     try {
         const dados = await buscarCotacoes(MOEDAS.map(([de, para]) => `${de}-${para}`));
         lista.replaceChildren(...MOEDAS.map(m => item(m, dados[m[0] + m[1]])));
-        status.textContent = `Atualizado às ${new Date().toLocaleTimeString('pt-BR')}`;
+        status.textContent = `Cotação do dólar de ${dataDaCotacao(dados.USDBRL.create_date)} · consultada às ${new Date().toLocaleTimeString('pt-BR')}`;
     } catch (falha) {
         console.error(falha);
         status.textContent = lista.children.length
