@@ -1,100 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Calculadora Financeira</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calculadora · Utilidades financeiras</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script>document.documentElement.dataset.bsTheme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="style/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
+    <script type="module" src="js/layout.js"></script>
+    <script type="module" src="js/calculadora.js"></script>
 </head>
 
 <body>
-    <header>
-        <div id="header-placeholder"></div>
-    </header>
+    <header></header>
 
-    <main>
-        <h1 class="text-center mt-4 mb-5 text-light">CALCULADORA</h1>
-        <form class="container" id="calculadora">
-            <div class="row justify-content-center">
-                <div class="col-3">
-                    <label id="7">7</button>
-                </div>
-                <div class="col-3">
-                    <label id="8">8</label>
-                </div>
-                <div class="col-3">
-                    <label id="9">9</label>
-                </div>
-                <div class="col-3">
-                    <label id="+">+</label>
-                </div>
+    <main class="container py-4">
+        <h1 class="text-center mb-4">Calculadora</h1>
+        <div class="calculadora mx-auto">
+            <div id="expressao" class="text-end text-body-secondary expressao"></div>
+            <output id="visor" class="form-control text-end mb-2 visor" aria-live="polite">0</output>
+            <div id="teclado" class="teclado">
+            <button type="button" class="btn btn-outline-danger" data-tecla="C" aria-label="Limpar">C</button>
+            <button type="button" class="btn btn-outline-secondary" data-tecla="⌫" aria-label="Apagar">⌫</button>
+            <button type="button" class="btn btn-outline-secondary" data-tecla="%">%</button>
+            <button type="button" class="btn btn-outline-primary" data-tecla="÷" aria-label="Dividir">÷</button>
+            <button type="button" class="btn btn-outline-secondary" data-tecla="7">7</button>
+            <button type="button" class="btn btn-outline-secondary" data-tecla="8">8</button>
+            <button type="button" class="btn btn-outline-secondary" data-tecla="9">9</button>
+            <button type="button" class="btn btn-outline-primary" data-tecla="×" aria-label="Multiplicar">×</button>
+            <button type="button" class="btn btn-outline-secondary" data-tecla="4">4</button>
+            <button type="button" class="btn btn-outline-secondary" data-tecla="5">5</button>
+            <button type="button" class="btn btn-outline-secondary" data-tecla="6">6</button>
+            <button type="button" class="btn btn-outline-primary" data-tecla="−" aria-label="Subtrair">−</button>
+            <button type="button" class="btn btn-outline-secondary" data-tecla="1">1</button>
+            <button type="button" class="btn btn-outline-secondary" data-tecla="2">2</button>
+            <button type="button" class="btn btn-outline-secondary" data-tecla="3">3</button>
+            <button type="button" class="btn btn-outline-primary" data-tecla="+" aria-label="Somar">+</button>
+            <button type="button" class="btn btn-outline-secondary" data-tecla="±" aria-label="Trocar sinal">±</button>
+            <button type="button" class="btn btn-outline-secondary" data-tecla="0">0</button>
+            <button type="button" class="btn btn-outline-secondary" data-tecla=",">,</button>
+            <button type="button" class="btn btn-primary" data-tecla="=" aria-label="Igual">=</button>
             </div>
-            <div class="row justify-content-center">
-                <div class="col-3">
-                    <label id="4">4</label>
-                </div>
-                <div class="col-3">
-                    <label id="5">5</label>
-                </div>
-                <div class="col-3">
-                    <label id="6">6</label>
-                </div>
-                <div class="col-3">
-                    <label id="-">-</label>
-                </div>
-            </div>
-            <div class="row justify-content-center">
-                <div class="col-3">
-                    <label id="1">1</label>
-                </div>
-                <div class="col-3">
-                    <label id="2">2</label>
-                </div>
-                <div class="col-3">
-                    <label id="3">3</label>
-                </div>
-                <div class="col-3">
-                    <label id="x">x</label>
-                </div>
-            </div>
-            <div class="row justify-content-center mb-5">
-                <div class="col-3">
-                    <label id=",">,</label>
-                </div>
-                <div class="col-3">
-                    <label id="0">0</label>
-                </div>
-                <div class="col-3">
-                    <label id="=">=</label>
-                </div>
-                <div class="col-3">
-                    <label id="/">/</label>
-                </div>
-            </div>
-            <div class="row mb-3">
-                <span id="span-calculo"></span>
-            </div>
-            <div class="row justify-content-center">
-                <div class="col-12">
-                    <input type="text" id="resultado" value="0" class="form-control">
-                </div>
-            </div>
-            <div class="aDireita">
-                <button type="button" id="limpar" class="btn btn-link btn-sm" aria-label="" onclick="limparTudo()">Limpar Campo</button>
-            </div>
-        </form>
+        </div>
     </main>
 
-    <footer>
-        <div id="footer-placeholder"></div>
-    </footer>
-
-    <script src="js/header.js"></script>
-    <script src="js/footer.js"></script>
-    <script src="js/calculadora.js"></script>
-
+    <footer class="text-center py-3 small text-body-secondary"></footer>
 </body>
 
 </html>

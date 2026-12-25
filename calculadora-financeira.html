@@ -1,94 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Calculadora Financeira</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calculadora financeira · Utilidades financeiras</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script>document.documentElement.dataset.bsTheme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="style/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
+    <script type="module" src="js/layout.js"></script>
+    <script type="module" src="js/calculadora-financeira.js"></script>
 </head>
 
 <body>
-    <header>
-        <div id="header-placeholder"></div>
-    </header>
+    <header></header>
 
-    <main>
-        <h1 class="text-center mt-4 mb-5 text-light">CALCULADORA FINANCEIRA</h1>
-        <form class="container">
-            <div class="row justify-content-center">
-                <div class="col-sm-12 col-md-8 col-lg-6 mb-3">
-                    <small>Investimento Inicial (R$)</small>
-                    <input inputmode="numeric" class="form-control investimento-inicial cor-fundo" aria-describedby="investimento-inicial" aria-label="Investimento Inicial" value="0,00">
-                </div>
+    <main class="container py-4">
+        <h1 class="text-center mb-4">Calculadora financeira</h1>
+        <form id="form" class="mx-auto formulario" novalidate>
+            <div class="mb-3">
+                <label for="inicial" class="form-label">Investimento inicial (R$)</label>
+                <input id="inicial" class="form-control" inputmode="numeric" value="0,00" autocomplete="off">
             </div>
-            <div class="row justify-content-center">
-                <div class="col-sm-12 col-md-8 col-lg-6 mb-3">
-                    <small>Investimento Mensal (R$)</small>
-                    <input inputmode="numeric" class="form-control investimento-mensal cor-fundo" aria-describedby="investimento-mensal" aria-label="Investimento Mensal" value="0,00">
-                </div>
+            <div class="mb-3">
+                <label for="mensal" class="form-label">Investimento mensal (R$)</label>
+                <input id="mensal" class="form-control" inputmode="numeric" value="0,00" autocomplete="off">
             </div>
-            <div class="row justify-content-center">
-                <div class="col-sm-12 col-md-8 col-lg-6 mb-3">
-                    <small>Taxa de Juros / Mês (%)</small>
-                    <input inputmode="numeric" class="form-control tx cor-fundo" aria-describedby="tx" aria-label="Taxa Juros" value="0">
-                </div>
+            <div class="mb-3">
+                <label for="taxa" class="form-label">Taxa de juros ao mês (%)</label>
+                <input id="taxa" class="form-control" inputmode="numeric" value="0,00" autocomplete="off">
             </div>
-            <div class="row justify-content-center">
-                <div class="col-sm-12 col-md-8 col-lg-6 mb-3">
-                    <small>Quantidade de meses</small>
-                    <input type="number" class="form-control periodo cor-fundo" aria-describedby="" placeholder="" value="0">
-                </div>
+            <div class="mb-3">
+                <label for="meses" class="form-label">Quantidade de meses (1 a 720)</label>
+                <input id="meses" class="form-control" inputmode="numeric" value="12" autocomplete="off">
             </div>
 
-            <div class="row justify-content-center">
-                <div class="col-sm-12 col-md-8 col-lg-6 mb-3">
-                    <div class="container" id="container-resultado" hidden>
-                        <div class="row mb-3">
-                            <div class="col-6">
-                                <label>Valor Investido (R$)</label>
-                            </div>
-                            <div class="col-6 text-end">
-                                <span id="valor-investido"></span>
-                            </div>
-                        </div>
-                        <div class="row mb-3">
-                            <div class="col-6">
-                                <label>Rendimento (R$)</label>
-                            </div>
-                            <div class="col-6 text-end">
-                                <span id="rendimento"></span>
-                            </div>
-                        </div>
-                        <div class="row mb-3 ">
-                            <div class="col-6">
-                                <label>Valor Total (R$)</label>
-                            </div>
-                            <div class="col-6 text-end">
-                                <span id="montante"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="d-grid gap-2 mt-5 mb-3">
-                        <button type="button" id="calcular" class="btn btn-secondary" aria-label="">Calcular</button>
-                    </div>
-                    <div class="aDireita">
-                        <button type="button" id="limpar" class="btn btn-link btn-sm" aria-label="">Limpar Campos</button>
-                    </div>
-                </div>
-            </div>
+            <div id="erro" class="alert alert-danger" role="alert" hidden></div>
+            <dl id="resultado" class="row card card-body flex-row mx-0" hidden>
+                <dt class="col-6">Valor investido</dt><dd class="col-6 text-end" id="investido"></dd>
+                <dt class="col-6">Rendimento</dt><dd class="col-6 text-end text-success" id="rendimento"></dd>
+                <dt class="col-6 mb-0">Valor total</dt><dd class="col-6 text-end fw-bold mb-0" id="montante"></dd>
+            </dl>
+            <button type="submit" class="btn btn-primary w-100">Calcular</button>
+            <button type="reset" class="btn btn-link w-100">Limpar campos</button>
         </form>
     </main>
 
-    <footer>
-        <div id="footer-placeholder"></div>
-    </footer>
-
-    <script src="js/header.js"></script>
-    <script src="js/footer.js"></script>
-    <script src="js/calculadora-financeira.js"></script>
-
+    <footer class="text-center py-3 small text-body-secondary"></footer>
 </body>
 
 </html>

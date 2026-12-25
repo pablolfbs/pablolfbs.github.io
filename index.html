@@ -1,40 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Página Inicial</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Início · Utilidades financeiras</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script>document.documentElement.dataset.bsTheme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link rel="stylesheet" href="style/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
+    <script type="module" src="js/layout.js"></script>
 </head>
 
 <body>
-    <header>
-        <div id="header-placeholder"></div>
-    </header>
+    <header></header>
 
-    <main>
-        <div class="container" id="container-index">
-            <div class="row d-grid gap-2 col-6 mx-auto mt-5">
-                <button type="button" id="botao-calculadora-financeira" class="btn btn-lg btn-secondary">Calculadora
-                    Financeira</button>
-                <button type="button" id="botao-cotacao" class="btn btn-lg btn-secondary">Cotação Moedas</button>
-                <button type="button" id="botao-conversor" class="btn btn-lg btn-secondary">Conversão de
-                    Valores</button>
+    <main class="container py-4">
+        <h1 class="text-center mb-2">Utilidades financeiras</h1>
+        <p class="text-center text-body-secondary mb-4">Ferramentas simples para o dia a dia.</p>
+        <div class="row g-3 justify-content-center mx-auto largura">
+            <div class="col-sm-6">
+                <a class="card h-100 text-decoration-none" href="calculadora.html">
+                    <div class="card-body">
+                        <div class="fs-1" aria-hidden="true">🧮</div>
+                        <h2 class="h5 card-title">Calculadora</h2>
+                        <p class="card-text text-body-secondary">As quatro operações, com mouse, toque ou teclado.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6">
+                <a class="card h-100 text-decoration-none" href="calculadora-financeira.html">
+                    <div class="card-body">
+                        <div class="fs-1" aria-hidden="true">📈</div>
+                        <h2 class="h5 card-title">Calculadora financeira</h2>
+                        <p class="card-text text-body-secondary">Juros compostos com aportes mensais.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6">
+                <a class="card h-100 text-decoration-none" href="cotacao-moedas.html">
+                    <div class="card-body">
+                        <div class="fs-1" aria-hidden="true">💱</div>
+                        <h2 class="h5 card-title">Cotação de moedas</h2>
+                        <p class="card-text text-body-secondary">Dólar, euro, libra, peso e Bitcoin.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6">
+                <a class="card h-100 text-decoration-none" href="conversor-valores.html">
+                    <div class="card-body">
+                        <div class="fs-1" aria-hidden="true">🔁</div>
+                        <h2 class="h5 card-title">Conversor de moedas</h2>
+                        <p class="card-text text-body-secondary">Converta entre real, dólar, euro, libra e peso.</p>
+                    </div>
+                </a>
             </div>
         </div>
     </main>
 
-    <footer>
-        <div id="footer-placeholder"></div>
-    </footer>
-
-    <script src="js/header.js"></script>
-    <script src="js/footer.js"></script>
-    <script src="js/index.js"></script>
+    <footer class="text-center py-3 small text-body-secondary"></footer>
 </body>
 
 </html>
